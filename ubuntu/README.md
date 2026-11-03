@@ -62,6 +62,22 @@ It is also the answer to "where do I restore this to?" — the path is the instr
 8. **Prose in this file, paths in git.** Keep this README short. Do not add
    per-file explanations scattered through the tree.
 
+## Refreshing
+
+Run `./sync.sh` from this directory. The path here is the system path, so the
+script needs no configuration: every file under `ubuntu/` is compared with `/` +
+its own relative path.
+
+```bash
+./sync.sh          # list files that differ; change nothing
+./sync.sh --diff   # same, with a unified diff of backup -> live
+./sync.sh --apply  # replace drifted backups with the live file
+```
+
+Files with no live counterpart (`README.md`, `sync.sh`) are reported and
+skipped, as are `.git` entries. Modes are copied from the live file, so a `600`
+backup stays `600`.
+
 ## Restoring
 
 ```bash
