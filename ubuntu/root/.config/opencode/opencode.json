@@ -30,12 +30,25 @@
     "edit": "ask",
     "webfetch": "ask",
     "bash": {
-      "*": "ask",
+      "*": "allow",
       "git status *": "allow",
       "git diff *": "allow",
       "git log *": "allow",
       "ls *": "allow",
-      "rm *": "ask"
+      "rm *": "ask",
+      "git push*": "ask",
+      "git reset*": "ask",
+      "git clean*": "ask",
+      "git checkout*": "ask",
+      "git commit*": "ask",
+      "sed -i*": "allow",
+      "find * -delete*": "ask",
+      "sudo *": "ask",
+      "curl *": "ask",
+      "wget *": "ask",
+      "adb uninstall*": "ask",
+      "adb shell*": "ask",
+      "adb install*": "ask"
     }
   }
 }

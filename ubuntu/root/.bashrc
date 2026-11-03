@@ -219,3 +219,4 @@ lsp() {
 
 # opencode
 export PATH=/root/.opencode/bin:$PATH
+. "$HOME/.cargo/env"
