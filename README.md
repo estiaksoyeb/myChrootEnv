@@ -41,6 +41,7 @@ For a deep dive into how these setups work and how to troubleshoot them, refer t
 - ⚡ **[Gradle Local Environment Automation](./docs/Gradle%20Local%20Environment%20Automation.md)**: How to automatically load project-level `local-env.gradle.kts` without `-I` flags and zero Git pollution via `~/.gradle/init.d/`.
 - 📋 **[Android Clipboard Integration](./docs/Clipboard%20Integration.md)**: Transparent clipboard bridge enabling Ubuntu CLI tools, `git diff`, and scripts (`clip`, `ctx`) to copy straight to Android's clipboard via Termux.
 - 🔔 **[Antigravity Phone Notifications](./docs/Antigravity%20Phone%20Notifications.md)**: Real-time notification bridge from Ubuntu chroot to Android lock screen via Termux, alerting whenever Antigravity CLI needs manual approval, asks a question, or completes a long task.
+- 🧪 **[Frida Setup](./docs/Frida%20Setup.md)**: Running `frida-server` on the Android side and the Frida client inside the Ubuntu chroot, and how the shared loopback (`127.0.0.1:27042`) lets the two reach each other with no port forwarding.
 
 
 
