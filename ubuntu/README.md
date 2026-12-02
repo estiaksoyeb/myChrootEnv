@@ -15,6 +15,7 @@ prefixed with `ubuntu/`:
 | `ubuntu/root/.tmux.conf` | `/root/.tmux.conf` |
 | `ubuntu/root/.config/nvim/init.vim` | `/root/.config/nvim/init.vim` |
 | `ubuntu/root/.config/starship.toml` | `/root/.config/starship.toml` |
+| `ubuntu/root/.config/yazi/yazi.toml` | `/root/.config/yazi/yazi.toml` |
 | `ubuntu/root/bin/ctx` | `/root/bin/ctx` |
 | `ubuntu/root/.zshrc` | `/root/.zshrc` |
 | `ubuntu/root/bashmarks/` | `/root/bashmarks/` |

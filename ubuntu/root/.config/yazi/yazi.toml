@@ -1,0 +1,14 @@
+# Yazi config — Android/Termux chroot (see docs/Yazi Setup.md)
+
+[preview]
+# Android terminals (Termux, Termux:X11 xterm) understand neither sixel nor
+# iTerm2 graphics; Yazi's default `image_protocol = "iTerm2"` would print raw
+# escape bytes over the pane. `none` keeps text/ANSI previews only.
+# If you run a graphics-capable terminal, set this to "sixel" or "kitty" and
+# install chafa for a nicer image preview.
+image_protocol = "none"
+
+# Native icons require nerd-font glyphs. Termux uses ttf-dejavu, which lacks
+# them, so icons fall back to generic symbols — hide them instead.
+[manager]
+show_hidden = false

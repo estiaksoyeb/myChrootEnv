@@ -217,6 +217,20 @@ lsp() {
 
 
 
+# yazi — shell wrapper so quitting the file manager cds the shell to the last dir
+# https://yazi-rs.github.io/docs/quick-start#shell-wrapper
+y() {
+    local tmp cwd
+    tmp="$(mktemp -t yazi-cwd.XXXXXX)" || return
+    yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd <"$tmp"
+    [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+    rm -f -- "$tmp"
+}
+
+# yazi completions (installed with the release binaries)
+[[ -f ~/.local/share/bash-completion/completions/yazi ]] && source ~/.local/share/bash-completion/completions/yazi
+
 # opencode
 export PATH=/root/.opencode/bin:$PATH
 . "$HOME/.cargo/env"

@@ -28,6 +28,7 @@ For a deep dive into how these setups work and how to troubleshoot them, refer t
 - 💙 **[Flutter Setup](./docs/Flutter%20Setup.md)**: Integrating Flutter with the ARM64-native SDK and fixing `cmdline-tools` path issues.
 - ⚙️ **[NDK & Native Code Setup](./docs/NDK%20Setup.md)**: How to patch the Android NDK to use native ARM64 toolchains (`clang`, `make`, `ninja`) and fix linker errors.
 - ⌨️ **[Kotlin LSP Setup (Neovim)](./docs/Kotlin%20LSP%20Setup.md)**: Working setup for Kotlin Language Server with Neovim 0.11+ in a chroot environment.
+- 📂 **[Yazi Setup](./docs/Yazi%20Setup.md)**: Installing the Rust terminal file manager from release binaries on ARM64, with a `y` wrapper that `cd`s on exit and a Termux-safe preview config.
 - 🔑 **[SSH Setup](./docs/SSH%20Setup.md)**: Accessing the Ubuntu sandbox via SSH from Termux for a seamless remote-like development experience.
 - 🐚 **[Terminal Setup (Starship & ble.sh)](./docs/Terminal%20Setup.md)**: Guide to configuring a modern, auto-suggesting bash prompt, including fixes for chroot environments.
 - 🐚 **[Bash Config](https://github.com/easoyeb/myChrootEnv/blob/main/ubuntu/root/.bashrc)**: Pre-configured `.bashrc` loaded with AI aliases, history search (`fzf`), auto-suggestions (`ble.sh`), and the Starship prompt.
