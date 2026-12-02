@@ -8,15 +8,43 @@ if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
     echo ""
     echo "Usage:"
     echo "  tg               Launch a guarded terminal shell"
+    echo "  tg fresh         Print the prompt with this repo's Project section"
+    echo "  tg resume        As fresh, plus what previous sessions learned"
     echo "  tg --help        Show this help message"
     echo "  tg --version     Show version information"
     exit 0
 fi
 
 if [ "$1" = "--version" ] || [ "$1" = "-v" ]; then
-    echo "tg (trex-guard wrapper) 0.1.0"
+    # Ask the guard rather than printing a copy: a hardcoded string here said
+    # 0.1.0 while the release was 0.2.1, which is a version that cannot drift
+    # out of step only if nobody writes it down twice.
+    SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+    for candidate in "$SCRIPT_DIR/tgr" "$(command -v tgr 2>/dev/null)"; do
+        if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+            exec "$candidate" --version
+        fi
+    done
+    echo "tg (trex-guard launcher) version unknown: tgr not found"
     exit 0
 fi
+
+# Context commands: `tg fresh` and `tg resume` print a prompt to paste into a
+# chat. They never start a shell, so they pass straight to `tcx`. This is the
+# only one-way dependency: the guard calls tcx, never the reverse.
+case "$1" in
+    fresh|resume)
+        if command -v tcx >/dev/null 2>&1; then
+            exec tcx "$@"
+        fi
+        SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+        if [ -x "$SCRIPT_DIR/tcx" ]; then
+            exec "$SCRIPT_DIR/tcx" "$@"
+        fi
+        echo "Error: tg $1 needs tcx, which was not found on PATH." >&2
+        exit 1
+        ;;
+esac
 
 # Prevent accidental recursive wrapping
 is_force=0
@@ -27,25 +55,31 @@ for arg in "$@"; do
     fi
 done
 
-if [ "$TREX_GUARD_ACTIVE" = "1" ] && [ "$is_force" -eq 0 ]; then
-    echo "Notice: A guarded shell is already active in this terminal session." >&2
-    echo "To launch anyway, run: tg --force" >&2
-    exit 0
+# Prevent accidental recursive wrapping. Each guard sets its own marker, so
+# both are checked: a `tg` inside a C++ session and a `tg` inside a `tgr`
+# session are the same mistake.
+if [ "${TREX_GUARD_ACTIVE:-}" = "1" ] || [ "${TGR_ACTIVE:-}" = "1" ]; then
+    if [ "$is_force" -eq 0 ]; then
+        echo "Notice: A guarded shell is already active in this terminal session." >&2
+        echo "To launch anyway, run: tg --force" >&2
+        exit 0
+    fi
 fi
 
-# Locate trex-guard binary: PATH, or repo build directory
-if command -v trex-guard >/dev/null 2>&1; then
-    exec trex-guard "$@"
-fi
-
+# Locate the guard. There is one guard: `tgr`. The C++ `trex-guard` was
+# removed, so it is neither preferred nor looked for. The installed `tgr` sits
+# beside this launcher, which is checked before PATH so a release's own copy
+# always wins over a stray one elsewhere.
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-if [ -x "$SCRIPT_DIR/../build/trex-guard" ]; then
-    exec "$SCRIPT_DIR/../build/trex-guard" "$@"
+
+if [ -x "$SCRIPT_DIR/tgr" ]; then
+    exec "$SCRIPT_DIR/tgr" "$@"
 fi
 
-if [ -x "$SCRIPT_DIR/trex-guard" ]; then
-    exec "$SCRIPT_DIR/trex-guard" "$@"
+if command -v tgr >/dev/null 2>&1; then
+    exec tgr "$@"
 fi
 
-echo "Error: trex-guard executable not found in PATH or adjacent directories." >&2
+echo "Error: tgr was not found beside this launcher or in PATH." >&2
+echo "Install it from https://github.com/estiaksoyeb/trex-guard/releases" >&2
 exit 1
